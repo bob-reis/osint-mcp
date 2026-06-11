@@ -1,6 +1,6 @@
 # osint-mcp
 
-**82 OSINT tools for AI agents — via Model Context Protocol.**
+**94 OSINT tools for AI agents — via Model Context Protocol.**
 
 Wraps 45+ live data sources (news, cyber threats, aircraft, maritime, sanctions, geopolitical events, economics, and more) into a single MCP server queryable by Claude, GPT-4, or any MCP-compatible agent.
 
@@ -84,6 +84,48 @@ MCP auth: set `OSINT_MCP_API_KEY` to require Bearer token on the HTTP endpoint.
 
 ---
 
+## Systemd Deployment (Linux)
+
+Run both services as systemd units so they start automatically on boot.
+
+**1. Install npm dependencies (one-time):**
+```bash
+cd server && npm install
+cd ../mcp && uv sync
+```
+
+**2. Install the service files:**
+```bash
+cp mcp/deploy/osint-headless.service /etc/systemd/system/
+cp mcp/deploy/osint-mcp-8892.service /etc/systemd/system/osint-mcp.service
+```
+
+**3. Configure `/etc/default/osint-mcp`:**
+```bash
+HEADLESS_BASE_URL=http://127.0.0.1:3000
+HEADLESS_TIMEOUT=60
+OSINT_MCP_API_KEY=your-secret-key-here
+```
+
+**4. Enable and start:**
+```bash
+systemctl daemon-reload
+systemctl enable osint-headless osint-mcp
+systemctl start osint-headless osint-mcp
+```
+
+**5. Wire up your MCP client** (`claude_desktop_config.json`, Qwen settings, etc.):
+```json
+{
+  "osint-remote": {
+    "httpUrl": "http://127.0.0.1:8892/mcp",
+    "headers": { "Authorization": "Bearer your-secret-key-here" }
+  }
+}
+```
+
+---
+
 ## Adding a New Tool
 
 One entry in `mcp/src/osint_mcp/tools/__init__.py`:
@@ -98,7 +140,7 @@ One entry in `mcp/src/osint_mcp/tools/__init__.py`:
 },
 ```
 
-See [`CLAUDE.md`](CLAUDE.md) for the full development guide.
+See `CLAUDE.md` (local, gitignored) for the full development guide.
 
 ---
 

@@ -1,0 +1,16 @@
+[Unit]
+Description=osint-mcp headless API server (Node.js)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/osint-mcp/server
+Environment=NODE_ENV=production
+Environment=PORT=3000
+ExecStart=/usr/bin/node --import tsx server.mjs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
