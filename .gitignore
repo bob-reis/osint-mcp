@@ -1,0 +1,29 @@
+# Codev
+.agent-farm/
+.consult/
+codev/.update-hashes.json
+.builders/
+
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+
+# Build output
+dist/
+
+# Claude Code
+.claude/
+CLAUDE.md
+
+# OS files
+.DS_Store
+*.swp
+*.swo
+
+# Logs
+*.log
+.mcp.json
+*.modelfile
+server/api-cache.json
+server/*.png

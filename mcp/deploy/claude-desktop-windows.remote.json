@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "osint-remote": {
+      "type": "http",
+      "url": "http://YOUR_PUBLIC_HOST:8892/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_OSINT_MCP_API_KEY"
+      }
+    }
+  }
+}

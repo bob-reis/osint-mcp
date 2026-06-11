@@ -1,0 +1,18 @@
+[Unit]
+Description=osint-mcp HTTP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/osint-mcp/mcp
+EnvironmentFile=-/etc/default/osint-mcp
+Environment=HEADLESS_BASE_URL=http://127.0.0.1:3000
+Environment=HEADLESS_TIMEOUT=60
+Environment=OSINT_MCP_API_KEY=change-me
+ExecStart=/root/.local/bin/uv run osint-mcp --transport http --host 0.0.0.0 --port 8892
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
