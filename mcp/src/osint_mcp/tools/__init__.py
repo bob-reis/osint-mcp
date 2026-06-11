@@ -582,6 +582,78 @@ TOOL_REGISTRY: list[dict] = [
         "module_id": "regional_conflict_feeds",
         "description": "Get regional conflict news — BBC Middle East/Africa/Asia/LatAm, Sahel/Wagner, InSight Crime, India diplomacy, trade wars.",
     },
+    # ── URL Analysis & Phishing ──────────────────────────────────
+    {
+        "tool_name": "get_urlscan",
+        "module_id": "urlscan_search",
+        "description": "urlscan.io — search URL scans for malware, phishing, and malicious infrastructure. Returns verdicts, screenshots, detected tech, IP/domain associations. Query by domain, IP, URL fragment, or ASN. Free, no key.",
+        "required_params": {"query": str},
+    },
+    {
+        "tool_name": "get_openphish",
+        "module_id": "openphish",
+        "description": "OpenPhish community phishing feed — active phishing URLs targeting banks, PayPal, Microsoft, and crypto. Real-time, updated continuously. Query by keyword or brand to filter. Free.",
+    },
+    # ── Malware Intelligence ─────────────────────────────────────
+    {
+        "tool_name": "get_malwarebazaar",
+        "module_id": "malwarebazaar",
+        "description": "abuse.ch MalwareBazaar — malware sample database. Search by hash (MD5/SHA1/SHA256), tag (e.g. 'Emotet'), or file type. Get recent submissions. Returns signatures, YARA rules, reporter info. Free, no key.",
+    },
+    {
+        "tool_name": "get_sslbl",
+        "module_id": "sslbl",
+        "description": "abuse.ch SSLBL — SSL certificate blacklist for botnet C2 infrastructure. SHA1 fingerprints, subjects, listing reason. Block these certs to stop malware C2 communication. Free, no key.",
+    },
+    # ── CVE Prioritization ───────────────────────────────────────
+    {
+        "tool_name": "get_epss",
+        "module_id": "cve_epss",
+        "description": "FIRST EPSS — Exploit Prediction Scoring System. Probability (0–1) that a CVE will be exploited in 30 days + percentile rank vs all ~200K CVEs. Query by CVE ID (e.g. 'CVE-2021-44228') or get top-scored. Free, no key.",
+    },
+    # ── DNS & Network Intelligence ───────────────────────────────
+    {
+        "tool_name": "get_hackertarget",
+        "module_id": "hackertarget",
+        "description": "HackerTarget DNS and host discovery — forward/reverse DNS lookups, subdomains on same IP, ASN prefix list, geolocation. Query with domain (example.com), IP (1.2.3.4), or ASN (AS15169). Free tier.",
+        "required_params": {"query": str},
+    },
+    # ── News Volume & Trend Analysis ─────────────────────────────
+    {
+        "tool_name": "get_gdelt_timeline",
+        "module_id": "gdelt_timeline",
+        "description": "GDELT v2 news volume timeline — tracks media attention over time for any topic/region. Detects attention spikes and anomalies. Query: 'Iran nuclear', 'Taiwan Strait', 'coup'. Free, no key.",
+        "required_params": {"query": str},
+    },
+    # ── Geopolitical Intelligence ────────────────────────────────
+    {
+        "tool_name": "get_nuclear_status",
+        "module_id": "nuclear_status",
+        "description": "Nuclear & arms control intelligence — Bulletin of Atomic Scientists, Arms Control Association, FAS, NTI, SIPRI, IAEA news. Tracks proliferation, treaties (NPT, CTBT, New START), nuclear incidents. Free.",
+    },
+    {
+        "tool_name": "get_election_monitor",
+        "module_id": "election_monitor",
+        "description": "Election monitoring intelligence — OSCE ODIHR, Carter Center, NDI, IFES, ReliefWeb reports on elections, fraud, observation missions, democratic backsliding. Query by country name or 'upcoming'. Free.",
+    },
+    {
+        "tool_name": "get_food_security",
+        "module_id": "food_security",
+        "description": "Food security intelligence — WFP HungerMap country data (IPC phases), FEWS NET alerts, FAO and ReliefWeb crisis reports. Query by country name/ISO or get global overview. Free, no key.",
+    },
+    # ── Entity Enrichment ────────────────────────────────────────
+    {
+        "tool_name": "get_wikidata",
+        "module_id": "wikidata_entity",
+        "description": "Wikidata structured entity lookup — countries, people, organizations. Returns description, official languages, capital, population, coordinates, relations. Query: 'Iran', 'Vladimir Putin', 'NATO'. Free.",
+        "required_params": {"query": str},
+    },
+    {
+        "tool_name": "get_opencorporates",
+        "module_id": "opencorporates",
+        "description": "OpenCorporates — search 200M+ companies across 140 jurisdictions. Find company status, officers/directors, registration date, address. Useful for shell company OSINT, sanctions evasion, corporate intelligence. Free tier.",
+        "required_params": {"query": str},
+    },
 ]
 
 

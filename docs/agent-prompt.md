@@ -65,6 +65,38 @@ Every tool supports `search` (text search across fields) and `filter` (JSON fiel
 - `get_security_intel_feeds()` — Bellingcat, Crisis Group, War on the Rocks, Oryx, Foreign Policy
 - `get_policy_feeds()` — CSIS, Brookings, Carnegie, Chatham House, MEI
 - `get_regional_conflict_feeds()` — BBC regional, Sahel, LatAm, India
+- `get_nuclear_status()` — Bulletin of Atomic Scientists, Arms Control Assoc, FAS, NTI, SIPRI, IAEA
+- `get_gdelt_timeline(query="X")` — media attention volume over time, spike/anomaly detection
+
+### "CVE prioritization / which vulnerabilities to patch first"
+- `get_epss(query="CVE-2021-44228")` — exploitation probability (FIRST EPSS)
+- `get_nvd_cves(query="apache")` — CVSS scores and affected products
+- `get_cisa_kev(query="vendor")` — actively exploited in the wild
+
+### "Malware analysis / IOC enrichment"
+- `get_malwarebazaar(query="SHA256_or_tag")` — sample details, YARA, signatures
+- `get_sslbl()` — SSL certs used by botnet C2 servers
+- `get_urlscan(query="domain.com")` — URL scan verdict, screenshot, tech stack
+- `get_openphish()` — active phishing URLs
+
+### "Who is behind [domain/company]"
+- `get_whois(query="example.com")` — registrar, dates, nameservers
+- `get_hackertarget(query="example.com")` — DNS records, subdomains, ASN
+- `get_certificates(query="example.com")` — all SSL certs ever issued
+- `get_opencorporates(query="company name")` — registry, officers, status
+- `get_offshore_leaks(query="name")` — Panama/Paradise/Pandora papers
+
+### "Food security / humanitarian crisis"
+- `get_food_security(query="Ethiopia")` — WFP HungerMap + FEWS NET + ReliefWeb
+- `get_displacement()` — UNHCR refugee and IDP data
+
+### "Election / democracy monitoring"
+- `get_election_monitor(query="Kenya")` — OSCE, Carter Center, NDI, IFES reports
+
+### "Entity background check"
+- `get_wikidata(query="entity name")` — structured facts (population, capital, relations)
+- `get_opencorporates(query="company")` — corporate registry in 140 jurisdictions
+- `get_opensanctions(query="name")` — sanctions lists (OFAC, EU, UN, UK, PEPs)
 
 ## Response format
 
